@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QAAI — AI Software Testing Assistant</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-orb orb-1" aria-hidden="true"></div>
+<div class="bg-orb orb-2" aria-hidden="true"></div>
+
+<div class="app-container">
+
+    <header>
+        <div class="logo">
+            <span class="logo-mark" aria-hidden="true">◆</span>
+            QA<span>AI</span>
+        </div>
+        <div class="status">
+            <span class="dot"></span>
+            Ollama Local AI
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="hero-badge">NEXT-GEN QA INTELLIGENCE</div>
+            <h1>AI Software Testing Assistant</h1>
+            <p>Upload your SRS document and generate intelligent test cases in seconds.</p>
+        </section>
+
+        <section class="upload-card">
+
+            <div class="card-header">
+                <div class="card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="12" y1="18" x2="12" y2="12"/>
+                        <polyline points="9 15 12 12 15 15"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2>Upload Requirements Document</h2>
+                    <p>Upload your SRS PDF to get started.</p>
+                </div>
+            </div>
+
+            <div class="upload-area">
+
+                <input type="file"
+                       id="pdfFile"
+                       accept=".pdf">
+
+                <label for="pdfFile" class="upload-button">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    Choose PDF
+                </label>
+
+                <span id="fileName">No file selected</span>
+
+            </div>
+
+            <button id="uploadBtn" onclick="uploadPDF()">
+                <span>Upload Document</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </button>
+
+            <p id="uploadStatus"></p>
+
+        </section>
+
+        <section class="chat-card">
+
+            <div class="card-header">
+                <div class="card-icon chat-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2>Ask Your Testing Assistant</h2>
+                    <p class="card-sub">Generate edge cases, test plans, and QA scenarios.</p>
+                </div>
+            </div>
+
+            <div id="chatBox" class="chat-box">
+
+                <div class="message bot">
+                    Hello! Upload an SRS document and ask me anything about software testing requirements.
+                </div>
+
+            </div>
+
+            <div class="chat-input">
+
+                <input type="text"
+                       id="question"
+                       placeholder="Ask something about your SRS...">
+
+                <button id="sendBtn" onclick="sendMessage()">
+                    <span>Send</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="22" y1="2" x2="11" y2="13"/>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <span>AI Software Testing Assistant</span>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <span>Powered by Python &amp; Ollama</span>
+    </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

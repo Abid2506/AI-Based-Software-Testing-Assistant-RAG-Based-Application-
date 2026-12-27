@@ -1,0 +1,7 @@
+flask
+chromadb
+requests
+pypdf
+werkzeug
+python-dotenv
+google-genai
